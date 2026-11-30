@@ -152,3 +152,9 @@ li:hover {
     min-height: 300px;  
 }
 
+.load-area {
+  height: 360px;
+  display:flex;
+  justify-content: center;
+  align-items: center;
+}

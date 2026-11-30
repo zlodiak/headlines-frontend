@@ -56,6 +56,7 @@ function App() {
 
   const handleArticle = async (theme) => {
     setIsLoadingArticle(true);
+    setHasSearched(false);
     try {
       const response = await fetch(
         `http://localhost:3000/api/generate-article?theme=${encodeURIComponent(theme)}`
@@ -87,14 +88,7 @@ function App() {
         Генератор креативных заголовков
       </header>
 
-      <main className="App-main">
-        hasSearched: {hasSearched ? "Открыто" : "Закрыто"}
-        <br/>
-        hasArticled: {hasArticled ? "Открыто" : "Закрыто"}
-        <br/>
-        isLoadingArticle: {isLoadingArticle ? "Открыто" : "Закрыто"}
-        <br/>
-        
+      <main className="App-main">       
         <form className="search-container" onSubmit={handleSearch}>
           <input
             type="text"
@@ -131,16 +125,20 @@ function App() {
           </div>
         )}
 
+        {!hasSearched && isLoadingArticle ? (
+          <div className="load-area">
+            <img className="loader" src={loadingGif} alt="" />
+          </div>
+        ) : ''}
+
         {hasArticled && (
           <div className="results-container">
-            {isLoadingArticle ? (
-              <div>load</div>
-            ) : (
+            {!isLoadingArticle && (
               <textarea
                 className="article-area"
                 value={articleContent}
                 readOnly
-              />              
+              />  
             )}     
           </div>
         )}               
