@@ -24,7 +24,7 @@ function App() {
     setIsLoading(true);
     try {
       const response = await fetch(
-        `${process.env.APP_API_URL}/api/generate-headlines?searchValue=${encodeURIComponent(searchValue)}`
+        `http://localhost:3000/api/generate-headlines?searchValue=${encodeURIComponent(searchValue)}`
       );
 
       const data = await response.json();
@@ -59,7 +59,7 @@ function App() {
         <div className="search-container">
           <input
             type="text"
-            maxlength='100'
+            maxLength='100'
             className="search-input"
             placeholder="Введите тему..."
             value={searchValue}
