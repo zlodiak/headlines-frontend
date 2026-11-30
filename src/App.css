@@ -1,3 +1,8 @@
+:root {
+  --corp-color: #233cdc;
+  --corp-color-pale: #4f63e3;
+}
+
 .App {
   display: flex;
   flex-direction: column;
@@ -5,7 +10,7 @@
 
 .App-footer,
 .App-header {
-  background-color: #282c34;
+  background-color: var(--corp-color);
   height: 50px;
   display: flex;
   justify-content: center;
@@ -39,7 +44,7 @@
 .search-button {
   padding: 8px 16px;
   font-size: 16px;
-  background-color: #282c34;
+  background-color: var(--corp-color);
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -49,11 +54,11 @@
 }
 
 .search-button:hover {
-  background-color: #3d4148;
+  background-color: var(--corp-color-pale);
 }
 
 .search-button:disabled {
-  opacity: .5;
+  background-color: var(--corp-color-pale);
   cursor: pointer;
   cursor: default;
 }
@@ -121,7 +126,7 @@ li {
   .article-button {
     padding: 3px 16px;
     font-size: 16px;
-    background-color: #282c34;
+    background-color: var(--corp-color);
     color: #fff;
     border: none;
     border-radius: 4px;
@@ -131,11 +136,11 @@ li {
   }
 
   .article-button:hover {
-    background-color: #3d4148;
+    background-color: var(--corp-color-pale);
   }
 
   .article-button:disabled {
-    opacity: .5;
+    background-color: var(--corp-color-pale);
     cursor: pointer;
     cursor: default;
   } 
