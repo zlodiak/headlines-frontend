@@ -11,3 +11,17 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+li {
+  margin: 10px 0;
+
+  .btn {
+    background: blue;
+  }  
+}
+
+li:hover {
+  .btn {
+    background: magenta;
+  }   
+}

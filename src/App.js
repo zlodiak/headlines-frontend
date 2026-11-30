@@ -49,6 +49,36 @@ function App() {
     }
   };
 
+  const handleArticle = async (theme) => {
+    console.log(theme)
+    setIsLoading(true);
+    try {
+      const response = await fetch(
+        `http://localhost:3000/api/generate-article?searchValue=${encodeURIComponent(searchValue)}`
+      );
+
+      const data = await response.json();
+      console.log('article:', data);
+      
+      // if (data.data) {
+      //   setThemes(data.data);
+      //   setHasSearched(true);
+      // } else {
+      //   console.log('error recieving data');
+      //   setThemes([]);
+      //   setHasSearched(true);        
+      //   setError('Некорректное название темы. Повторите попытку.');
+      // }
+    } catch (error) {
+      console.error('Error:', error);
+      setThemes([]);
+      setHasSearched(true);
+      setError('Не удалось загрузить данные. Повторите попытку.');
+    } finally {
+      setIsLoading(false);
+    }
+  };  
+
   return (
     <div className="App">
       <header className="App-header">
@@ -82,9 +112,9 @@ function App() {
               <ol>
                 {Object.entries(themes).map(([key, value]) => (
                   <li key={key}>
-                    {value}
+                    {value} <button type="button" className="btn" onClick={() => handleArticle(value)}>Сгенерировать статью</button>
                   </li>
-                ))}
+                ))}                
               </ol>              
             </pre>
           </div>
