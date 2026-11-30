@@ -56,7 +56,7 @@ function App() {
       </header>
 
       <main className="App-main">
-        <div className="search-container">
+        <form className="search-container" onSubmit={handleSearch}>
           <input
             type="text"
             maxLength='100'
@@ -74,7 +74,7 @@ function App() {
               'Сгенерировать заголовки'
             )}
           </button>
-        </div>
+        </form>
 
         {hasSearched && (
           <div className="results-container">
