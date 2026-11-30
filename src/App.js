@@ -5,9 +5,12 @@ import './App.css';
 function App() {
   const [searchValue, setSearchValue] = useState('');
   const [themes, setThemes] = useState([]);
+  const [article, setArticle] = useState([]);
   const [hasSearched, setHasSearched] = useState(false);
+  const [hasArticled, setHasArticled] = useState(false);
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [isLoadingArticle, setIsLoadingArticle] = useState(false);
 
   useEffect(() => {
     if (error) {
@@ -51,7 +54,7 @@ function App() {
 
   const handleArticle = async (theme) => {
     console.log(theme)
-    setIsLoading(true);
+    setIsLoadingArticle(true);
     try {
       const response = await fetch(
         `http://localhost:3000/api/generate-article?theme=${encodeURIComponent(theme)}`
@@ -60,22 +63,21 @@ function App() {
       const data = await response.json();
       console.log('article:', data);
       
-      // if (data.data) {
-      //   setThemes(data.data);
-      //   setHasSearched(true);
-      // } else {
-      //   console.log('error recieving data');
-      //   setThemes([]);
-      //   setHasSearched(true);        
-      //   setError('Некорректное название темы. Повторите попытку.');
-      // }
+        if (data.data) {
+          setThemes(data.data);
+          setHasArticled(true);
+          setHasSearched(false);
+        } else {
+          console.log('error recieving data');
+        }
     } catch (error) {
       console.error('Error:', error);
       setThemes([]);
       setHasSearched(true);
       setError('Не удалось загрузить данные. Повторите попытку.');
     } finally {
-      setIsLoading(false);
+      setIsLoadingArticle(false);
+      setHasSearched(false);
     }
   };  
 
@@ -86,6 +88,10 @@ function App() {
       </header>
 
       <main className="App-main">
+        hasSearched: {hasSearched ? "Открыто" : "Закрыто"}
+        <br/>
+        hasArticled: {hasArticled ? "Открыто" : "Закрыто"}
+        <br/>
         <form className="search-container" onSubmit={handleSearch}>
           <input
             type="text"
@@ -119,6 +125,14 @@ function App() {
             </pre>
           </div>
         )}
+
+        {hasArticled && (
+          <div className="results-container">
+            <textarea className="article-area">
+              fgdfdfh
+            </textarea>
+          </div>
+        )}        
       </main>
 
       {error && (

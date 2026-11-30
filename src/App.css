@@ -127,3 +127,8 @@ li:hover {
     background: magenta;
   }   
 }
+
+.article-area {
+    width: 800px;
+    min-height: 300px;  
+}
