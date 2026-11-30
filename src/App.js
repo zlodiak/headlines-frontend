@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import loadingGif from './loading.gif';
+import loadingSvg from './loading.svg';
 import './App.css';
 
 function App() {
@@ -12,6 +12,7 @@ function App() {
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isLoadingArticle, setIsLoadingArticle] = useState(false);
+  const currentYear = new Date().getFullYear();
 
   useEffect(() => {
     if (error) {
@@ -101,7 +102,7 @@ function App() {
           <button className="search-button" onClick={handleSearch} disabled={!searchValue || isLoading}>
             {isLoading ? (
               <span className="spinner">
-                <img className="loader" src={loadingGif} alt="" />
+                <img className="loader" src={loadingSvg} alt="" />
               </span>
             ) : (
               'Сгенерировать заголовки'
@@ -127,7 +128,7 @@ function App() {
 
         {!hasSearched && isLoadingArticle ? (
           <div className="load-area">
-            <img className="loader" src={loadingGif} alt="" />
+            <img className="loader" src={loadingSvg} alt="" />
           </div>
         ) : ''}
 
@@ -152,7 +153,7 @@ function App() {
       )}
 
       <footer className="App-footer">
-        (c) 2026
+        © {currentYear}
       </footer>
     </div>
   );
