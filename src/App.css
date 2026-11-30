@@ -58,7 +58,7 @@
 }
 
 .search-button:disabled {
-  background-color: var(--corp-color-pale);
+  opacity: 0.5;
   cursor: pointer;
   cursor: default;
 }
@@ -115,6 +115,11 @@
 .loader {
   width: 16px;
   height: 16px;
+
+  &.large {
+    width: 64px;
+    height: 64px;
+  }
 }
 
 li {

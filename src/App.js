@@ -128,7 +128,7 @@ function App() {
 
         {!hasSearched && isLoadingArticle ? (
           <div className="load-area">
-            <img className="loader" src={loadingSvg} alt="" />
+            <img className="loader large" src={loadingSvg} alt="" />
           </div>
         ) : ''}
 
