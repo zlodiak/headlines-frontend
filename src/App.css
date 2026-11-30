@@ -111,3 +111,19 @@
   width: 16px;
   height: 16px;
 }
+
+li {
+  margin: 10px 0;
+  display: flex;
+  justify-content: space-between;
+
+  .btn {
+    background: blue;
+  }  
+}
+
+li:hover {
+  .btn {
+    background: magenta;
+  }   
+}

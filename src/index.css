@@ -12,16 +12,3 @@ code {
     monospace;
 }
 
-li {
-  margin: 10px 0;
-
-  .btn {
-    background: blue;
-  }  
-}
-
-li:hover {
-  .btn {
-    background: magenta;
-  }   
-}

@@ -54,7 +54,7 @@ function App() {
     setIsLoading(true);
     try {
       const response = await fetch(
-        `http://localhost:3000/api/generate-article?searchValue=${encodeURIComponent(searchValue)}`
+        `http://localhost:3000/api/generate-article?theme=${encodeURIComponent(theme)}`
       );
 
       const data = await response.json();
