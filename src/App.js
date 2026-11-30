@@ -5,7 +5,6 @@ import './App.css';
 function App() {
   const [searchValue, setSearchValue] = useState('');
   const [themes, setThemes] = useState([]);
-  const [article, setArticle] = useState([]);
   const [articleContent, setArticleContent] = useState('');
   const [hasSearched, setHasSearched] = useState(false);
   const [hasArticled, setHasArticled] = useState(false);
