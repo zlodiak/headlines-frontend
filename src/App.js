@@ -29,7 +29,7 @@ function App() {
     setHasArticled(false);
     try {
       const response = await fetch(
-        `http://localhost:3000/api/generate-headlines?searchValue=${encodeURIComponent(searchValue)}`
+        `https://headlines-backend-production.up.railway.app/api/generate-headlines?searchValue=${encodeURIComponent(searchValue)}`
       );
 
       const data = await response.json();
@@ -59,7 +59,7 @@ function App() {
     setHasSearched(false);
     try {
       const response = await fetch(
-        `http://localhost:3000/api/generate-article?theme=${encodeURIComponent(theme)}`
+        `https://headlines-backend-production.up.railway.app/api/generate-article?theme=${encodeURIComponent(theme)}`
       );
 
       const data = await response.json();
