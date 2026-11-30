@@ -115,11 +115,30 @@
 li {
   margin: 10px 0;
   display: flex;
+  align-items: center;
   justify-content: space-between;
 
-  .btn {
-    background: blue;
-  }  
+  .article-button {
+    padding: 3px 16px;
+    font-size: 16px;
+    background-color: #282c34;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 220px;
+    text-align: center;
+  }
+
+  .article-button:hover {
+    background-color: #3d4148;
+  }
+
+  .article-button:disabled {
+    opacity: .5;
+    cursor: pointer;
+    cursor: default;
+  } 
 }
 
 li:hover {
@@ -132,3 +151,4 @@ li:hover {
     width: 800px;
     min-height: 300px;  
 }
+

@@ -6,6 +6,7 @@ function App() {
   const [searchValue, setSearchValue] = useState('');
   const [themes, setThemes] = useState([]);
   const [article, setArticle] = useState([]);
+  const [articleContent, setArticleContent] = useState('');
   const [hasSearched, setHasSearched] = useState(false);
   const [hasArticled, setHasArticled] = useState(false);
   const [error, setError] = useState(null);
@@ -25,6 +26,7 @@ function App() {
 
   const handleSearch = async () => {
     setIsLoading(true);
+    setHasArticled(false);
     try {
       const response = await fetch(
         `http://localhost:3000/api/generate-headlines?searchValue=${encodeURIComponent(searchValue)}`
@@ -53,7 +55,6 @@ function App() {
   };
 
   const handleArticle = async (theme) => {
-    console.log(theme)
     setIsLoadingArticle(true);
     try {
       const response = await fetch(
@@ -64,9 +65,8 @@ function App() {
       console.log('article:', data);
       
         if (data.data) {
-          setThemes(data.data);
+          setArticleContent(data.data);
           setHasArticled(true);
-          setHasSearched(false);
         } else {
           console.log('error recieving data');
         }
@@ -92,6 +92,9 @@ function App() {
         <br/>
         hasArticled: {hasArticled ? "Открыто" : "Закрыто"}
         <br/>
+        isLoadingArticle: {isLoadingArticle ? "Открыто" : "Закрыто"}
+        <br/>
+        
         <form className="search-container" onSubmit={handleSearch}>
           <input
             type="text"
@@ -118,7 +121,9 @@ function App() {
               <ol>
                 {Object.entries(themes).map(([key, value]) => (
                   <li key={key}>
-                    {value} <button type="button" className="btn" onClick={() => handleArticle(value)}>Сгенерировать статью</button>
+                    {value} <button type="button" className="article-button" onClick={() => handleArticle(value)}>
+                        Сгенерировать статью
+                      </button>
                   </li>
                 ))}                
               </ol>              
@@ -128,11 +133,17 @@ function App() {
 
         {hasArticled && (
           <div className="results-container">
-            <textarea className="article-area">
-              fgdfdfh
-            </textarea>
+            {isLoadingArticle ? (
+              <div>load</div>
+            ) : (
+              <textarea
+                className="article-area"
+                value={articleContent}
+                readOnly
+              />              
+            )}     
           </div>
-        )}        
+        )}               
       </main>
 
       {error && (
